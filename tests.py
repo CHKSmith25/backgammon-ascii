@@ -1,6 +1,7 @@
 # For various tests of different features
 
 from helpers import dice_roll, display_board, check_eliminated, validate_eliminated_move, eliminated_return_move, main_game_move, get_valid_move
+from main import take_turn, check_winner
 
 
 def display_test():
@@ -91,3 +92,42 @@ def reverse_matrix_test():
     print(home_board)
 
     return
+
+
+def test_bearing_off():
+
+    counter_matrix = [-2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+
+    eliminated = [0, 0]
+
+    bear_off = [13, 13]
+
+    count = 1
+
+    # Take next turn & loop through until winner
+    while True:
+        # Alternate between players and print who's turn it is
+        player = count % 2
+        print(f"---Player {player}'s Turn---")
+
+        # Roll dice
+        rolls = dice_roll(player)
+
+        # Take turn
+        counter_matrix, bear_off, eliminated = take_turn(
+            player, counter_matrix, rolls, bear_off, eliminated)
+
+        # Check if player has won
+        if check_winner(player, bear_off):
+            break
+
+        count += 1
+
+    # Declare winner
+    print(f"Player {player} Wins!")
+
+    return
+
+
+test_bearing_off()
